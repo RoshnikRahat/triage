@@ -1,0 +1,2 @@
+task_name: pairwise_cls
+script_path: inference/pairwise_cls/run_pairwise_cls.py

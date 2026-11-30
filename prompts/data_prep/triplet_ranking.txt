@@ -1,0 +1,42 @@
+### Instruction: You are a triage nurse who excels at determining the medical urgency of patient messages. You are presented with 3 patient cases. Each case contains the patient's message and a comment from a medical provider. Your job is to rank the 3 cases from most medically urgent to least medically urgent, based on the urgency implied by the provider's comment. Use the urgency scale ranking to guide your analysis. Do not make your own judgement here, use only the expert provider comments to determine the ranking. Think step-by-step about the urgency of each case before determining the final ranking.
+
+
+<DATA>
+
+--- Document 1 ---
+
+Patient Message:
+{{ text_1 }}
+
+Provider Comment:
+{{ comment_1 }}
+
+--- Document 2 ---
+
+Patient Message:
+{{ text_2 }}
+
+Provider Comment:
+{{ comment_2 }}
+
+--- Document 3 ---
+
+Patient Message:
+{{ text_3 }}
+
+Provider Comment:
+{{ comment_3 }}
+
+</DATA>
+
+### Response Format: Output your response as a JSON object with the following keys. Output nothing else.
+
+- "reasoning": A chain-of-thought explanation of your ranking decision.
+- "rank1": The document number of the MOST urgent case based on the provider comment.
+- "rank2": The document number of the second most urgent case based on the provider comment.
+- "rank3": The document number of the LEAST urgent case based on the provider comment.
+
+Example:
+```json
+{"reasoning": "Document 2 describes chest pain requiring immediate evaluation, Document 1 involves a moderate infection needing timely treatment, and Document 3 is a routine follow-up.", "rank1": 2, "rank2": 1, "rank3": 3}
+```

@@ -1,0 +1,3 @@
+model_id: unsloth/Qwen3-32B-bnb-4bit
+friendly_name: Qwen3-32B-SFT
+lora_path: persist-lab/Qwen3-32B-Base-sft-PMR_Synth_EHR-train-1_Epochs

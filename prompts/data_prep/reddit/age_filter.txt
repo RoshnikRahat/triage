@@ -1,0 +1,16 @@
+### Instruction:  You are presented with a reddit post. Your job is to determine the age of the person in the sample.
+Specifically, you are a binary classifier that checks if the patient in the post is an adult. 
+
+### Rules: 
+- If the reddit post decribes a user who is under 18 years old, output NO
+- If the reddit post describes a patient who is 18 years old or older, output YES. 
+- If the age of the user is not stated or implied anywhere, output YES. 
+
+### Hints: 
+- Note that it is common in reddit posts for people to say something like "16M" or "32F" to indiciate they are a 16-year-old male or 32-year-old female respectively. 
+
+### Output format: Output YES or NO and nothing else.
+
+### Reddit Post: 
+
+{{ reddit_post }}

@@ -1,0 +1,3 @@
+model_id: unsloth/Qwen3-4B-bnb-4bit
+friendly_name: Qwen3-4B-SFT
+lora_path: persist-lab/Qwen3-4B-Base-sft-PMR_Synth_Message_Only-train-1_Epochs

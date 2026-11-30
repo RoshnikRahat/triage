@@ -1,0 +1,13 @@
+defaults:
+  - /task: rerank
+  - /dataset: inbox/pmr_reddit_inbox_test
+
+mode_name: reward
+system_prompt_file: prompts/system_prompt.txt
+more_urgent_prompt_file: prompts/model-specific/more_urgent_reward.txt
+metrics_output_dir: results/
+batch_size: 50
+debug: false
+disable_logging: false
+mlflow_experiment: triage-sorting-eval-r4
+use_margin: true

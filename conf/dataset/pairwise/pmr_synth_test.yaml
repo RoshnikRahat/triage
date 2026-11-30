@@ -1,0 +1,3 @@
+dataset_path: persist-lab/synth-test-pairs
+dataset_split: train
+dataset_tag: PMR-Synth

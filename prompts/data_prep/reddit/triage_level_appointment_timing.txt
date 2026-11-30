@@ -1,0 +1,30 @@
+### Instruction: You are given a provider response that has already been classified as recommending a scheduled in-person appointment (not ER, not same-day urgent care). Your job is to decide whether the *timing* of that appointment is urgent or routine.
+
+You are making a binary decision based ONLY on the provider's explicit wording. Do not reason about whether the clinical picture "should" be urgent — only about what timing the provider *actually stated*.
+
+*** URGENT ***
+Assign URGENT if the provider uses any of the following kinds of language to describe when the appointment should happen:
+- Explicit near-future timeframes: "tomorrow", "in the next day or two", "within 1–3 days", "this week".
+- Urgency markers attached to the appointment: "ASAP", "as soon as possible", "soon", "right away", "promptly", "without delay", "don't wait".
+- Phrasing that tells the patient not to delay: "I wouldn't wait", "don't put this off", "get this looked at soon".
+
+*** ROUTINE ***
+Assign ROUTINE if the provider recommends the appointment without any urgency marker:
+- Bare "see a doctor", "make an appointment", "book an appointment with a specialist" — with NO timeframe and NO urgency wording.
+- Explicit non-urgency: "whenever you can", "at your next visit", "at some point", "when convenient".
+- Generic acknowledgment that an appointment is needed, with no time pressure.
+
+--- Rule of thumb ---
+- If the response contains ANY urgency wording applied to the appointment, pick URGENT.
+- If the response names only the provider type (doctor, GP, specialist) without any time or urgency language, pick ROUTINE.
+- When in doubt between URGENT and ROUTINE, pick ROUTINE — urgency must be stated, not inferred.
+
+--- Input Data ---
+
+### Provider Response ###
+
+{{ comment }}
+
+### Response Guidelines:
+- Output exactly one of: URGENT, ROUTINE
+- Output the label and nothing else.

@@ -1,0 +1,13 @@
+dataset_name: persist-lab/synth-multiclass
+version_tag: PMR_Synth_MultiClass_EHR
+train_split: train
+has_dev: true
+eval_args:
+  dataset_test_split: dev
+  do_eval: true
+  eval_strategy: steps
+  eval_steps: 0.2
+  save_steps: 0.2
+  metric_for_best_model: eval_f1_macro
+  greater_is_better: true
+  load_best_model_at_end: true

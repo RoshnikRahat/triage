@@ -1,0 +1,3 @@
+model_id: Skywork/Skywork-Reward-V2-Qwen3-4B
+friendly_name: Reward-4B-Base
+lora_path: null

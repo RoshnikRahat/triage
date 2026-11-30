@@ -1,0 +1,3 @@
+model_id: unsloth/Qwen3-0.6B
+friendly_name: Qwen3-0.6B-Base
+lora_path: null

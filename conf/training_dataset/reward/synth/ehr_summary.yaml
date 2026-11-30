@@ -1,0 +1,15 @@
+dataset_name: persist-lab/synth-reward-train-ehr-summary
+version_tag: PMR_Synth_EHR_Summary
+train_split: train
+has_dev: true
+eval_args:
+  dataset_test_split: dev
+  do_eval: true
+  eval_strategy: steps
+  metric_for_best_model: eval_accuracy
+  greater_is_better: true
+  eval_steps: 0.1
+  save_steps: 0.1
+  per_device_eval_batch_size: 4
+  eval_accumulation_steps: 1
+  load_best_model_at_end: true

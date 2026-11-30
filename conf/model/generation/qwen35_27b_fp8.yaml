@@ -1,0 +1,21 @@
+model_id: Qwen/Qwen3.5-27B-FP8
+enable_thinking: true
+
+engine_kwargs:
+  tensor_parallel_size: 1
+  max_model_len: 12384
+  gpu_memory_utilization: 0.95
+  max_num_seqs: 1024
+  language_model_only: true
+  enable_prefix_caching: false
+  performance_mode: throughput
+
+
+sampling_params:
+  temperature: 1.0
+  top_p: 0.95
+  top_k: 20
+  min_p: 0.0
+  presence_penalty: 1.5
+  repetition_penalty: 1.0
+  max_tokens: 8192

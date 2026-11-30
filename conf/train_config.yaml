@@ -1,0 +1,15 @@
+defaults:
+  - _self_
+  - training: ???
+  - model: ???
+  - training_dataset: ???
+  - distributed: single_gpu
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: outputs/training/${now:%Y-%m-%d_%H-%M-%S}
+  sweep:
+    dir: outputs/training/multirun/${now:%Y-%m-%d_%H-%M-%S}
+    subdir: ${hydra.job.num}

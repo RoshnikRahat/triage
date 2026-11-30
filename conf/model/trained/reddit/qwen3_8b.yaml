@@ -1,0 +1,3 @@
+model_id: unsloth/Qwen3-8B-bnb-4bit
+friendly_name: Qwen3-8B-SFT
+lora_path: persist-lab/Qwen3-8B-Base-sft-PMR_Reddit-train-1_Epochs

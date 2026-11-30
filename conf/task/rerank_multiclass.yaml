@@ -1,0 +1,2 @@
+task_name: rerank_multiclass
+script_path: inference/rerank/run_multiclass_sorting_inference.py

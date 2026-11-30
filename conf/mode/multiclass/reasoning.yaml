@@ -1,0 +1,20 @@
+defaults:
+  - /task: rerank_multiclass
+  - /dataset: ???
+
+mode_name: multiclass
+prompt_template_file: prompts/model-specific/multiclass_cls_prompt.txt
+system_prompt_file: prompts/multiclass_system_prompt.txt
+metrics_output_dir: results/
+tensor_parallel_size: 1
+max_model_len: 4096
+gpu_memory_utilization: 0.9
+max_num_seqs: 50
+temperature: 0.6
+top_p: 0.95
+max_tokens: 4096
+enable_thinking: true
+debug: false
+disable_logging: false
+save_local: false
+mlflow_experiment: triage-sorting-eval-r4

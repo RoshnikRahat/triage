@@ -1,0 +1,8 @@
+### Instruction: You are provided with patient data describing a message sent to a medical provider.
+Your job is to generate new patient data that is **less medically urgent** than the provided patient data.
+
+Output the **less urgent** patient data and nothing else.
+
+### Patient Data: {{ query }}
+
+### Less Urgent Patient Data:

@@ -1,0 +1,3 @@
+model_id: unsloth/medgemma-27b-text-it-unsloth-bnb-4bit
+friendly_name: MedGemma-27B-SFT
+lora_path: persist-lab/MedGemma-27B-Base-sft-PMR_Synth_EHR-train-1_Epochs

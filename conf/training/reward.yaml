@@ -1,0 +1,27 @@
+trainer_type: reward
+script_path: src/training/reward_trainer.py
+mlflow_experiment: triage-reward-final
+per_device_train_batch_size: 8
+lora_r: 64
+lora_alpha: 128
+trl_args:
+  gradient_accumulation_steps: 1
+  num_train_epochs: 1
+  gradient_checkpointing: true
+  learning_rate: 1.0e-05
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.05
+  logging_steps: 10
+  use_peft: true
+  lora_task_type: SEQ_CLS
+  lora_target_modules: all-linear
+  max_length: 4096
+  bf16: true
+  dtype: bfloat16
+  report_to: mlflow
+  hub_private_repo: true
+  push_to_hub: true
+  center_rewards_coefficient: 0.01
+  attn_implementation: flash_attention_2
+  save_total_limit: 2
+

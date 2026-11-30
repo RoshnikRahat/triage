@@ -1,0 +1,3 @@
+dataset_path: persist-lab/synth-test-inbox-ehr
+dataset_split: test_inbox
+dataset_tag: PMR-Synth-Inbox-EHR

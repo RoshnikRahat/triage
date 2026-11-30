@@ -1,0 +1,15 @@
+dataset_name: persist-lab/reddit-sft
+version_tag: PMR_Reddit
+train_split: train
+has_dev: true
+eval_args:
+  dataset_test_split: dev
+  do_eval: true
+  eval_strategy: steps
+  per_device_eval_batch_size: 2
+  eval_steps: 0.2
+  save_steps: 0.2
+  metric_for_best_model: eval_f1
+  greater_is_better: true
+  eval_accumulation_steps: 1
+  load_best_model_at_end: true

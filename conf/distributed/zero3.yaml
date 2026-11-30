@@ -1,0 +1,1 @@
+accelerate_config: accelerate_configs/zero3.yaml

@@ -1,0 +1,15 @@
+defaults:
+  - /task: rerank
+  - /dataset: inbox/pmr_reddit_inbox_test
+
+mode_name: instruct
+prompt_template_file: prompts/standard_prompt.txt
+system_prompt_file: prompts/system_prompt.txt
+metrics_output_dir: results/
+enable_thinking: false
+parse_boxed: false
+debug: false
+disable_logging: false
+mlflow_experiment: triage-sorting-eval-r4
+use_margin: true
+batch_size: 6

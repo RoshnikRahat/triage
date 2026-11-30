@@ -1,0 +1,3 @@
+dataset_path: persist-lab/synth-test-pairs-message-only
+dataset_split: train
+dataset_tag: PMR-Synth-Message-Only

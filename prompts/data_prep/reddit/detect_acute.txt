@@ -1,0 +1,18 @@
+### Instruction:  You are presented with a reddit post. Your job is to determine if the user is suffering from an acute, active medical condition. 
+
+### When To Output No ###
+- The user does not have any active medical symptoms. 
+- If the user's symptoms are long-term chornic issues which are already being managed by a provider. 
+- If the user has symptoms but already made an appointment to have the symptoms checked by a medical professional.
+- If someone is simply seeking emotional support for an issue they have under control or are not worried about. 
+- If the user indicates they have submitted a photo alongside their query.
+- If the user is looking for feedback on lab results. 
+
+### When To Output Yes ###
+- A user who is currently experiencing symptoms **at the time of writing the post**
+
+### Output format: Output 'Yes' or 'No' and nothing else. 
+
+### Reddit Post: 
+
+{{ reddit_post }}

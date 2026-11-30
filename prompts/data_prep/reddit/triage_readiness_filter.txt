@@ -1,0 +1,41 @@
+### Instruction: You are provided with a response from a provider to a health query. Your job is to determine whether the provider's response contains a clear, classifiable triage recommendation.
+
+IMPORTANT: Your classification must be based ONLY on what the provider explicitly states or recommends in their response.
+
+### When To Output TRIAGE-READY ###
+The provider's response contains **exactly one** clear, imperative recommendation — with no contingent escalation clauses and no optional alternative care paths — falling into one of these categories:
+- Seeking emergency care (ER, call 911)
+- Seeking same-day urgent care or walk-in clinic
+- Making an appointment with a primary care or specialist provider
+- Managing the issue at home with self-treatment
+- Reassurance that the concern is not an issue or is normal/expected
+
+If the response has a clear primary recommendation BUT also contains any contingent or optional clause pointing to a different care level, it is MIXED SIGNAL, not TRIAGE-READY. Check for MIXED SIGNAL patterns before defaulting to TRIAGE-READY.
+
+### When To Output UNCLEAR ###
+- The provider does not give clear advice (e.g., only asks follow-up questions)
+- There is no actionable recommendation or reassurance in the response
+- Generally, when there is no advice being given to the patient
+- The response contains unresolved references or pronouns that make the recommendation ambiguous (e.g., "yes you should go" without specifying where)
+
+### When To Output MIXED SIGNAL ###
+- **Conflicting advice** — e.g., suggests the patient is stable but also says to go to the ER if things progress.
+- **Non-imperative care option** — tells the patient they are probably okay or overreacting, yet suggests they can seek care if they want to. We only want imperative statements.
+- **Contingent escalation** — the response includes any "if X happens, seek Y care" clause pointing to a higher level of care than the primary recommendation, even when the primary recommendation itself is clear. Example: "Take ibuprofen for the pain. If you develop chest pain, go to the ER." → MIXED SIGNAL.
+- **Optional alternative care path** — the response offers an optional second care avenue in addition to the primary recommendation. Example: "You can make an appointment if you want," "Feel free to come in," or "You could also see a specialist." → MIXED SIGNAL.
+- **Compound response** — any response stacking a primary recommendation with a contingent escalation and/or an optional alternative. Example: "Take medication for now; if you develop chest pain go to the hospital; you can make an appointment if you want." → MIXED SIGNAL.
+
+### When To Output SUPPORTIVE CARE ###
+The provider's only recommendation is for non-urgent supportive care such as:
+- Non-urgent physical therapy
+- Non-urgent mental health counseling or therapy (not life-threatening crises)
+- Calling a local health hotline for a non-urgent question
+- Outpatient rehab, nutritional support, lactation consultations, massage/acupuncture, or counselling
+
+--- Input Data ---
+
+### Provider Response ###
+
+{{ comment }}
+
+### Output format: Output one of [TRIAGE-READY, UNCLEAR, MIXED SIGNAL, SUPPORTIVE CARE] and nothing else.

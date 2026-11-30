@@ -1,0 +1,22 @@
+defaults:
+  - /task: rerank
+  - /dataset: inbox/pmr_reddit_inbox_test
+
+mode_name: reasoning
+prompt_template_file: prompts/standard_prompt.txt
+system_prompt_file: prompts/system_prompt.txt
+metrics_output_dir: results/
+tensor_parallel_size: 1
+max_model_len: 4096
+gpu_memory_utilization: 0.93
+max_num_seqs: 50
+max_num_batched_tokens: 24000
+temperature: 0.6
+top_p: 0.95
+max_tokens: 4096
+enable_thinking: true
+parse_boxed: false
+debug: false
+disable_logging: false
+mlflow_experiment: triage-sorting-eval-r4
+use_margin: false

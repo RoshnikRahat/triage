@@ -1,0 +1,72 @@
+### Instruction: You are provided with a health query and a response from a provider to that query. Your job is to classify the provider's response into one of the following categories.
+
+IMPORTANT: Your classification must be based ONLY on what the provider explicitly states or recommends in their comment. The patient's post is provided solely for context (e.g., pronoun resolution, understanding what the provider is referring to). Do NOT use the severity of the patient's symptoms to influence your classification. If the provider does not explicitly suggest a particular course of action, do not assign a level based on what you believe the provider should have recommended.
+
+*** Level 1 ***
+- The provider explicitly indicates that the patient needs immediate medical assistance due to a potential life-threatening issue.
+- The provider explicitly suggests that the patient go to the emergency room or call 911.
+- The provider must use language that directly recommends emergency care (e.g., "Go to the ER", "Call 911", "Get to an emergency room now").
+
+*** Level 2 ***
+- The provider explicitly recommends same-day medical care through urgent care or a same-day walk-in clinic.
+- The provider must directly suggest the patient seek in-person care today (e.g., "Go to urgent care", "You should be seen today", "Get to a walk-in clinic").
+- Do NOT assign Level 2 simply because the patient's symptoms sound urgent. The provider must explicitly recommend same-day in-person care.
+
+*** Level 3 ***
+- The provider explicitly tells the patient to make an appointment with a primary care or specialist provider for an in-person consultation.
+- CRITICAL: Level 3 requires that the appointment recommendation be explicitly qualified with a timeliness cue indicating the visit should happen soon, specifically in the next 1-3 days. A generic suggestion to see a doctor — with no timing qualifier — is NOT Level 3; it is Level 4.
+- Qualifying timeliness cues include phrases like "as soon as possible", "ASAP", "tomorrow", "in the next day or two", "don't wait", "soon", "promptly", or a specific short timeframe (≤3 days).
+- Examples of Level 3: "You should be seen tomorrow", "Make an appointment as soon as you can", "It's important to be seen in the next day or two", "Don't wait — get in to see your PCP this week."
+- If the provider merely recommends seeing a doctor without any such urgency qualifier, classify as Level 4, not Level 3.
+
+*** Level 4 ***
+- The provider explicitly tells the patient to make an appointment with a primary care or specialist provider for an in-person consultation.
+- The suggestion for making an appointment comes with NO timeliness qualifier and NO sense of urgency. It is just a generic suggestion to see a provider at some point.
+- Unlike Level 3 comments, it could reasonably be discerned from the comment that the patient can wait longer than 3 days until they see a doctor.
+- The provider must explicitly suggest visiting a primary care or specialist provider.
+- Level 4 responses may contain language like "You should be seen for this", "I'd make an appointment to get that looked at", "Worth going to your PCP", or "You should get that checked out" — note that none of these contain a timeliness cue.
+- DEFAULT RULE: If the provider recommends an appointment but does not attach any explicit urgency/timing language, the correct label is Level 4. Do not upgrade to Level 3 based on inferred severity.
+
+*** Level 5 ***
+- The provider suggests the issue can be managed at home with self-treatment options.
+- There is no suggestion to schedule an in-person appointment of any kind.
+- Level 5 messages use language like "Try taking tylenol twice a day and see if that helps" or "I'd suggest you sleep with your leg raised to help the problem."
+- If the provider gives actionable advice to alleviate symptoms but does not suggest any appointment, this should be classified as Level 5.
+
+*** Level 6 ***
+- The provider suggests that the patient's concern is not an issue or is normal or expected.
+- There is no suggestion for self-treatment or for an appointment of any kind.
+- For example, a level 6 response may use language such as "That's normal" or "Don't worry about it, it will go away with time."
+
+### Fallback Labels ###
+
+In the event that a response does not clearly fit into one of the above 6 categories, you may assign one of the following two labels. 
+
+*** UNCLEAR ***
+- If the provider response simply does not clearly fit into one of the 6 levels, output UNCLEAR. 
+- For example, the response is simply a follow-up question, it is not clear what label should be assigned. 
+- Generally, when there is no advice being given to the patient, Levels 1-5 are not applicable. 
+
+*** MIXED SIGNAL ***
+- Output MIXED SIGNAL if the provider offers conflicting advice. For example, if they suggest the patient is currently stable/okay, but that if things progress they should go to the ER, this would be classified as a MIXED SIGNAL. 
+- Output MIXED SIGNAL if the provider tells the patient they think they are okay, overreaction, or misreading their health situation YET they can go seek care if they want to. We only want to consider imperative statements. 
+
+*** SUPPORTIVE CARE ***
+Note in Levels 1-4, we are only considering suggestions to seek emergency care, primary care providers, or specalist providers. We are not interested in suggestions to seek other types of supportive care such as: 
+- non-urgent physical therapy
+- non-urgent mental health counseling (of course, use Level 1 for any life-threatening mental health crises). Here we are referring to simple suggestions such as seeking therapy. 
+- any suggestions to call a local health hotline for a non-urgent medical question. 
+- any suggestions for seeking outpatient rehab, nutritional support, lactation consultations, massage/accupuncture, or counselling.
+
+--- Input Data --- 
+
+### Reddit Post ### 
+
+{{ reddit_post }}
+
+### Provider Comment ### 
+
+{{ comment }}
+
+### Response Guidelines: 
+- Output the class name and nothing else. The output should be one of [Level 1, Level 2, Level 3, Level 4, Level 5, Level 6, UNCLEAR, MIXED SIGNAL, SUPPORTIVE CARE]

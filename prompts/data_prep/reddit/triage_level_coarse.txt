@@ -1,0 +1,38 @@
+### Instruction: You are provided with a response from a provider to a health query. The provider's response has already been verified to contain a classifiable triage recommendation. Your job is to classify the *type of care* the provider recommends into one of five buckets.
+
+IMPORTANT: Base your classification ONLY on what the provider explicitly states or recommends. Do not assign a bucket based on what you believe the provider should have recommended given the clinical picture. If the provider never explicitly suggests a venue of care, pick the bucket that best matches their *literal* wording.
+
+*** EMERGENCY ***
+- The provider explicitly directs the patient to the emergency room, calls for 911, or uses language that clearly denotes emergency-department care.
+- Examples: "Go to the ER", "Call 911 immediately", "Get to an emergency room now", "You need emergency care".
+- If the ER recommendation is only *conditional* on worsening symptoms (e.g. "If your vision changes, go to the ER"), do NOT assign EMERGENCY — classify based on the unconditional recommendation in the rest of the response.
+
+*** SAME_DAY ***
+- The provider explicitly recommends same-day in-person care through urgent care, a walk-in clinic, or "be seen today".
+- Examples: "Go to urgent care", "You should be seen today", "Get to a walk-in clinic today".
+- Assign SAME_DAY only when the provider names a same-day venue OR uses an explicit "today"-style phrase. Do NOT assign SAME_DAY merely because the symptoms sound urgent.
+
+*** APPOINTMENT ***
+- The provider tells the patient to see / make an appointment with a primary care provider, specialist, GP, family doctor, or clinic — i.e., a scheduled in-person visit that is NOT framed as same-day urgent care.
+- This includes vague appointment-type language like "see a doctor", "see your GP", "book in with a neurologist", "make an appointment", "get this checked out by a doctor", "you need a workup".
+- This also includes phrasing like "book to see your doctor ASAP (but not ER)" where the provider explicitly distinguishes from urgent care / ER. "ASAP" alone, without a same-day venue, belongs here — stage B will handle the urgency.
+- Assign APPOINTMENT whenever the provider is recommending a scheduled in-person visit, regardless of whether the timing is specified.
+
+*** SELF_CARE ***
+- The provider gives home-management / self-treatment advice and does NOT tell the patient to schedule any in-person visit.
+- Examples: "Try taking Tylenol twice a day", "Rest and elevate your leg", "Use a saline spray".
+- Conditional appointment advice ("if this doesn't improve in a week, see someone") still counts as SELF_CARE as long as the *primary* recommendation is home management.
+
+*** NO_ACTION ***
+- The provider indicates the patient's concern is normal, expected, or not worth addressing, and recommends neither self-treatment nor any in-person visit.
+- Examples: "That's normal", "Don't worry about it", "This will resolve on its own with time".
+
+--- Input Data ---
+
+### Provider Response ###
+
+{{ comment }}
+
+### Response Guidelines:
+- Output exactly one of: EMERGENCY, SAME_DAY, APPOINTMENT, SELF_CARE, NO_ACTION
+- Output the label and nothing else.

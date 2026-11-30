@@ -1,0 +1,2 @@
+task_name: rerank
+script_path: inference/rerank/run_rerank_inference.py

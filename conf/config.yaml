@@ -1,0 +1,18 @@
+defaults:
+  - _self_
+  - mode: ???
+  - model: ???
+
+seed: 42
+debug: false
+disable_logging: false
+output_dir: results/
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: outputs/${mode.task.task_name}/${now:%Y-%m-%d_%H-%M-%S}
+  sweep:
+    dir: outputs/multirun/${mode.task.task_name}/${now:%Y-%m-%d_%H-%M-%S}
+    subdir: ${hydra.job.num}

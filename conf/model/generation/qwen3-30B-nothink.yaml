@@ -1,0 +1,17 @@
+model_id: Qwen/Qwen3-30B-A3B-FP8
+enable_thinking: false
+
+engine_kwargs:
+  tensor_parallel_size: 1
+  max_model_len: 7500
+  gpu_memory_utilization: 0.93
+  max_num_seqs: 512
+  enable_prefix_caching: false
+
+sampling_params:
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 20
+  min_p: 0.0
+  repetition_penalty: 1.0
+  max_tokens: 4096

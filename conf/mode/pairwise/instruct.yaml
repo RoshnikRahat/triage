@@ -1,0 +1,18 @@
+defaults:
+  - /task: pairwise_cls
+  - /dataset: ???
+
+mode_name: transformers_logprobs
+template_path: prompts/standard_prompt.txt
+system_prompt_path: prompts/system_prompt.txt
+output_dir: results/
+tensor_parallel_size: 1
+max_model_len: 4096
+temperature: 0.0
+gpu_memory_utilization: 0.92
+max_num_seqs: 32
+debug: false
+debug_inference: true
+batch_size: 4
+mlflow_experiment: triage-pairwise-eval
+disable_logging: false
